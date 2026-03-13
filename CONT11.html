@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="atl.png">
+  <title>Contestant Vote · Atlanta MVP</title>
+  <!-- Same Google Fonts as main page for perfect blend -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== GLOBAL STYLES – INHERITED FROM MAIN ATLANTA MVP PAGE ===== */
+    :root {
+      --primary: #543ff7;
+      --primary-dark: #3d2cc0;
+      --accent: #ff8c42;
+      --accent-gold: #ffb347;
+      --light-bg: #f8faff;
+      --card-bg: #ffffff;
+      --text: #1a1a2e;
+      --text-light: #4b5563;
+      --shadow: 0 10px 30px rgba(84, 63, 247, 0.1);
+      --transition: all 0.3s ease;
+      --animation-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+      --glass-bg: rgba(255, 255, 255, 0.1);
+      --glass-border: rgba(255, 255, 255, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 30px;
+      background: var(--light-bg);
+      background-image: radial-gradient(circle at 10% 20%, rgba(84, 63, 247, 0.03) 0%, transparent 30%),
+                        radial-gradient(circle at 90% 70%, rgba(255, 140, 66, 0.03) 0%, transparent 40%);
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .vote-box {
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 420px;
+      border: none;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      position: relative;
+      border: 1px solid rgba(84, 63, 247, 0.08);
+    }
+
+    .vote-box:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 50px rgba(84, 63, 247, 0.15);
+      border-color: rgba(84, 63, 247, 0.2);
+    }
+
+    .image-container {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+    }
+
+    .image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--animation-smooth);
+    }
+
+    .vote-box:hover .image-container img {
+      transform: scale(1.06);
+    }
+
+    .name {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-size: 22px;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 1px;
+      box-shadow: 0 8px 20px rgba(84, 63, 247, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
+    }
+
+    .age {
+      margin: 20px 0 8px 20px;
+      display: inline-block;
+      padding: 6px 20px;
+      background: rgba(84, 63, 247, 0.08);
+      border: 1px solid rgba(84, 63, 247, 0.15);
+      border-radius: 40px;
+      cursor: default;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+      transition: var(--transition);
+    }
+
+    .age:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(84, 63, 247, 0.2);
+    }
+
+    .bio {
+      margin: 20px 20px 25px;
+    }
+
+    .bio label {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 10px;
+      font-size: 18px;
+      color: var(--text);
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 0.5px;
+      position: relative;
+    }
+
+    .bio label::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 50px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .bio p {
+      margin-top: 12px;
+      font-size: 16px;
+      color: var(--text-light);
+      line-height: 1.7;
+      font-weight: 400;
+    }
+
+    .vote-btn {
+      display: block;
+      width: calc(100% - 40px);
+      margin: 10px auto 30px;
+      padding: 16px 24px;
+      border: none;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      box-shadow: 0 10px 20px rgba(84, 63, 247, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .vote-btn:hover {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-gold) 100%);
+      color: var(--text);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 30px rgba(255, 140, 66, 0.35);
+    }
+
+    .vote-btn:active {
+      transform: translateY(-1px);
+    }
+
+    .vote-btn.loading {
+      pointer-events: none;
+      color: transparent;
+      background: linear-gradient(135deg, #6b7280, #4b5563);
+      opacity: 0.9;
+    }
+
+    .vote-btn.loading::after {
+      content: "";
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      margin: auto;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      box-shadow: 0 0 15px rgba(255,255,255,0.3);
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vote-box::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.7s;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .vote-box:hover::after {
+      left: 150%;
+    }
+
+    @media (min-width: 768px) {
+      .vote-box {
+        max-width: 460px;
+      }
+      
+      .image-container {
+        height: 420px;
+      }
+      
+      .name {
+        font-size: 24px;
+        padding: 14px 28px;
+      }
+      
+      .bio p {
+        font-size: 17px;
+      }
+      
+      .vote-btn {
+        font-size: 19px;
+        padding: 18px 28px;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .vote-box {
+        max-width: 480px;
+      }
+      
+      .image-container {
+        height: 460px;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--light-bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="vote-box">
+      <div class="image-container">
+        <!-- IMAGE SOURCE extracted from eleventh code: 11.jpg -->
+        <img src="11.jpg" alt="Contestant Markus">
+        <!-- NAME extracted from eleventh code: MARKUS -->
+        <div class="name">MARKUS</div>
+      </div>
+
+      <!-- AGE extracted from eleventh code: 18 -->
+      <div class="age">🏀Pnts 40</div>
+
+      <div class="bio">
+        <label>ATHLETE BIO</label>
+        <!-- BIO extracted from eleventh code -->
+        <p>“They see the highlights, not the hard days. But I live for the grind, not the glory. And this is my passion.”</p>
+      </div>
+
+      <button class="vote-btn" id="voteBtn">VOTE NOW</button>
+    </div>
+  </div>
+
+  <script>
+    const voteBtn = document.getElementById("voteBtn");
+
+    voteBtn.addEventListener("click", function () {
+      this.classList.add("loading");
+
+      setTimeout(() => {
+        window.location.href = "INDEXVP1.html";
+      }, 1000);
+    });
+
+    function resetLoader() {
+      voteBtn.classList.remove("loading");
+    }
+
+    window.addEventListener("load", resetLoader);
+    window.addEventListener("pageshow", resetLoader);
+  </script>
+</body>
+</html>

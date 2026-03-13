@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="atl.png">
+  <title>Vote Plans · Atlanta MVP Champions</title>
+  <!-- Google Fonts – same as main page for perfect blend -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== GLOBAL STYLES – INHERITED FROM ATLANTA MVP MAIN PAGE ===== */
+    :root {
+      --primary: #543ff7;
+      --primary-dark: #3d2cc0;
+      --accent: #ff8c42;
+      --accent-gold: #ffb347;
+      --light-bg: #f8faff;
+      --card-bg: #ffffff;
+      --text: #1a1a2e;
+      --text-light: #4b5563;
+      --shadow: 0 10px 30px rgba(84, 63, 247, 0.1);
+      --transition: all 0.3s ease;
+      --animation-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+      background: var(--light-bg);
+      background-image: radial-gradient(circle at 0% 10%, rgba(84, 63, 247, 0.03) 0%, transparent 40%),
+                        radial-gradient(circle at 100% 90%, rgba(255, 140, 66, 0.03) 0%, transparent 50%);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      align-items: center;
+    }
+
+    .main-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      max-width: 1400px;
+      flex: 1;
+      padding: 40px 20px;
+    }
+
+    /* ===== VOTE CARD – PREMIUM, MATCHES MAIN PAGE CONTESTANT CARDS ===== */
+    .container {
+      width: 100%;
+      max-width: 540px;
+      background: var(--card-bg);
+      padding: 40px 35px;
+      border-radius: 32px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      border: 1px solid rgba(84, 63, 247, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .container:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 50px rgba(84, 63, 247, 0.15);
+      border-color: rgba(84, 63, 247, 0.2);
+    }
+
+    /* subtle shine effect – like season-box */
+    .container::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.7s;
+      pointer-events: none;
+    }
+
+    .container:hover::after {
+      left: 150%;
+    }
+
+    .image-box {
+      margin-bottom: 20px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    .image-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.6s var(--animation-smooth);
+    }
+
+    .container:hover .image-box img {
+      transform: scale(1.03);
+    }
+
+    h3 {
+      margin: 25px 0 10px;
+      font-size: 32px;
+      color: var(--text);
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      letter-spacing: -0.5px;
+      position: relative;
+      display: inline-block;
+    }
+
+    h3::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* ===== VOTE OPTIONS – PILL STYLE, MATCHES BADGES & AGE TAG ===== */
+    .vote-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      justify-content: center;
+      margin: 40px 0 20px;
+    }
+
+    .vote-option {
+      border: 2px solid rgba(84, 63, 247, 0.25);
+      border-radius: 60px;  /* pill shape – modern */
+      padding: 14px 12px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--primary);
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 60px;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+    }
+
+    /* Special styling for the last option to center it */
+    .vote-option:last-child {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: 60%;
+      margin-top: 8px;
+    }
+
+    .vote-option:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 20px rgba(84, 63, 247, 0.2);
+    }
+
+    /* Selected vote option – premium accent */
+    .vote-option.selected {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      border-color: transparent;
+      transform: translateY(-4px);
+      box-shadow: 0 16px 25px rgba(84, 63, 247, 0.3);
+      font-weight: 700;
+      position: relative;
+    }
+
+    .vote-option.selected::after {
+      content: '✓';
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--accent);
+      color: var(--text);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: bold;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      border: 2px solid white;
+    }
+
+    /* ===== VOTE BUTTON – GRADIENT, PILL, MATCHES MAIN PAGE ===== */
+    .vote-button {
+      display: block;
+      width: 85%;
+      margin: 30px auto 10px;
+      padding: 18px 24px;
+      border: none;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      box-shadow: 0 12px 25px rgba(84, 63, 247, 0.3);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .vote-button:hover {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-gold) 100%);
+      color: var(--text);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 35px rgba(255, 140, 66, 0.35);
+    }
+
+    .vote-button:active {
+      transform: translateY(-1px);
+    }
+
+    /* Loading animation – matches main page loader */
+    .vote-button.loading {
+      pointer-events: none;
+      color: transparent;
+      background: linear-gradient(135deg, #6b7280, #4b5563);
+    }
+
+    .vote-button.loading::after {
+      content: "";
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      margin: auto;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      box-shadow: 0 0 15px rgba(255,255,255,0.3);
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ===== FOOTER – EXACT MATCH WITH MAIN PAGE ===== */
+    .footer {
+      background: var(--card-bg);
+      text-align: center;
+      padding: 60px 1.5rem 30px;
+      border-top: 1px solid #e5e7eb;
+      margin-top: auto;
+      position: relative;
+      width: 100%;
+    }
+
+    .footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: var(--primary);
+    }
+
+    .footer h2 {
+      color: var(--primary);
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      margin-bottom: 1.2rem;
+      letter-spacing: 1px;
+      line-height: 1.2;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .footer p {
+      color: #6b7280;
+      font-size: 1rem;
+      margin: 0.6rem 0;
+    }
+
+    .footer small {
+      color: #9ca3af;
+      font-size: 0.9rem;
+      margin-top: 1.5rem;
+      display: block;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .main-container {
+        padding: 20px 15px;
+      }
+      
+      .container {
+        padding: 30px 25px;
+        max-width: 480px;
+      }
+      
+      h3 {
+        font-size: 28px;
+      }
+      
+      .vote-options {
+        gap: 14px;
+      }
+      
+      .vote-option {
+        font-size: 15px;
+        padding: 12px 10px;
+        min-height: 55px;
+      }
+      
+      .vote-option:last-child {
+        width: 70%;
+      }
+      
+      .vote-button {
+        font-size: 17px;
+        padding: 16px 20px;
+        width: 90%;
+      }
+      
+      .footer h2 {
+        font-size: 28px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 25px 20px;
+      }
+      
+      h3 {
+        font-size: 26px;
+      }
+      
+      .vote-options {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      
+      .vote-option {
+        min-height: 50px;
+        font-size: 15px;
+        padding: 12px;
+        width: 100%;
+      }
+      
+      .vote-option:last-child {
+        grid-column: 1;
+        width: 100%;
+        margin-top: 0;
+      }
+      
+      .vote-option.selected::after {
+        width: 22px;
+        height: 22px;
+        font-size: 14px;
+      }
+      
+      .vote-button {
+        font-size: 16px;
+        padding: 15px;
+        width: 100%;
+      }
+      
+      .footer {
+        padding: 40px 1rem 25px;
+      }
+      
+      .footer h2 {
+        font-size: 24px;
+      }
+    }
+
+    /* alert message styling – matches main page badge */
+    .alert-message {
+      background: rgba(255, 140, 66, 0.1);
+      color: var(--accent);
+      padding: 12px 20px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 15px;
+      border: 1px solid rgba(255, 140, 66, 0.3);
+      display: none;
+    }
+
+    .alert-message.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="main-container">
+    <!-- ===== VOTE CARD – PREMIUM, BLENDS WITH ATLANTA MVP IDENTITY ===== -->
+    <div class="container">
+      <div class="image-box">
+        <img src="1,.jpg" alt="Vote for Atlanta MVP">
+      </div>
+
+      <h3>Select Vote Plan</h3>
+      
+      <!-- Vote options – pill style, premium -->
+      <div class="vote-options">
+        <div class="vote-option" data-plan="10 Votes $2" data-amount="2" data-votes="10">10 Votes · $2</div>
+        <div class="vote-option" data-plan="30 Votes $5" data-amount="5" data-votes="30">30 Votes · $5</div>
+        <div class="vote-option" data-plan="50 Votes $7" data-amount="7" data-votes="50">50 Votes · $7</div>
+        <div class="vote-option" data-plan="100 Votes $12" data-amount="12" data-votes="100">100 Votes · $12</div>
+        <div class="vote-option" data-plan="500 Votes $50" data-amount="50" data-votes="500">500 Votes · $50</div>
+      </div>
+
+      <!-- Custom alert message (replaces default alert) -->
+      <div class="alert-message" id="alertMessage">⚠️ Please select a vote plan first</div>
+
+      <!-- Vote button – premium gradient -->
+      <a href="#" class="vote-button" id="voteNow">VOTE NOW</a>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER – EXACT MATCH WITH MAIN PAGE ===== -->
+  <div class="footer">
+    <h2>ATLANTA MVP<br>CHAMPIONS</h2>
+    <p>Copyright © 2026 • All Rights Reserved</p>
+    <small>Powered by BRANDY MILES AGC</small>
+  </div>
+
+  <script>
+    // ========== VOTE PLAN SELECTION – WITH DATA ATTRIBUTES FOR AMOUNT ==========
+    const voteOptions = document.querySelectorAll(".vote-option");
+    const voteButton = document.getElementById("voteNow");
+    const alertMessage = document.getElementById("alertMessage");
+    
+    let selectedPlan = null;
+    let selectedAmount = null;
+    let selectedVotes = null;
+
+    // Add click event to each vote option
+    voteOptions.forEach(option => {
+      option.addEventListener("click", () => {
+        // Remove 'selected' from all options
+        voteOptions.forEach(o => o.classList.remove("selected"));
+        // Add 'selected' to the clicked one
+        option.classList.add("selected");
+        
+        // Store selected plan details
+        selectedPlan = option.getAttribute("data-plan");
+        selectedAmount = option.getAttribute("data-amount");
+        selectedVotes = option.getAttribute("data-votes");
+        
+        // Hide alert message if visible
+        alertMessage.classList.remove("show");
+      });
+    });
+
+    // ========== HANDLE VOTE BUTTON CLICK – PASS AMOUNT TO PAYMENT PAGE ==========
+    voteButton.addEventListener("click", function(e) {
+      e.preventDefault();
+      
+      // Check if a plan is selected
+      if (!selectedPlan) {
+        // Show elegant alert message instead of default alert
+        alertMessage.classList.add("show");
+        
+        // Auto-hide after 3 seconds
+        setTimeout(() => {
+          alertMessage.classList.remove("show");
+        }, 3000);
+        
+        return;
+      }
+      
+      // Show loading animation
+      this.classList.add("loading");
+      
+      // Simulate processing time (1.5 seconds - faster UX)
+      setTimeout(() => {
+        // ===== PASS SELECTED AMOUNT TO PAYMENT PAGE VIA URL PARAMETER =====
+        // Encode the amount and plan details to pass securely
+        const paymentURL = `PAY.html?amount=${encodeURIComponent(selectedAmount)}&plan=${encodeURIComponent(selectedPlan)}&votes=${encodeURIComponent(selectedVotes)}`;
+        
+        // Redirect to payment page with amount data
+        window.location.href = paymentURL;
+      }, 1500); // 1.5 second loader – premium feel
+    });
+
+    // ========== RESET LOADER STATE WHEN PAGE LOADS ==========
+    function resetLoader() {
+      voteButton.classList.remove("loading");
+    }
+
+    window.addEventListener("load", resetLoader);
+    window.addEventListener("pageshow", resetLoader);
+    
+    // ========== KEYBOARD ACCESSIBILITY ==========
+    voteOptions.forEach(option => {
+      option.addEventListener("keypress", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          option.click();
+        }
+      });
+      option.setAttribute("tabindex", "0");
+      option.setAttribute("role", "radio");
+    });
+    
+    voteButton.setAttribute("role", "button");
+  </script>
+</body>
+</html>
